@@ -1,0 +1,60 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canal Seguro</title>
+    <link rel="stylesheet" href="{% static 'denuncias/style.css' %}">
+</head>
+<body>
+    
+<header class="cabecalho">
+    <div class="container">
+        <h1>Canal Seguro</h1>
+        <nav>
+            <a href="#">Início</a>
+            <a href="#">Privacidade</a>
+            <a href="#">Sobre</a>
+        </nav>
+    </div>
+</header>
+
+<main class="principal">
+    <div class="container">
+        <h2>Um ambiente seguro para relatar irregularidades.</h2>
+
+        <p>
+            Utilize o Canal Seguro para comunicar situações suspeitas,
+            vazamentos de dados e práticas inadequadas de segurança.
+            Sua privacidade é nossa prioridade. O Canal Seguro permite o registro de denúncias anônimas ou identificadas. Caso opte por uma denúncia identificada, seus dados pessoais serão utilizados exclusivamente para a identificação do denunciante e o tratamento da ocorrência, sendo acessíveis somente a pessoas autorizadas.
+        </p>
+
+        <div class="botoes">
+    <a href="{% url 'registrar_denuncia' %}" class="botao botao-principal">Registrar denúncia</a>
+</div>
+    </div>
+</main>
+
+
+<section class="seguranca">
+    <div class="container">
+        <h2>Sua segurança é nossa prioridade</h2>
+
+        <div class="cartoes">
+            <div class="cartao">
+                <h3>Anonimato</h3>
+                <p>Você pode realizar uma denúncia sem precisar informar sua identidade.</p>
+            </div>
+
+            <div class="cartao">
+                <h3>Confidencialidade</h3>
+                <p>As informações recebidas são protegidas e acessíveis somente por pessoas autorizadas.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+</body>
+</html>

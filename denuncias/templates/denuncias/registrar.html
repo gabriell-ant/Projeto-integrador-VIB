@@ -1,0 +1,104 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar denúncia - Canal Seguro</title>
+    <link rel="stylesheet" href="{% static 'denuncias/style.css' %}">
+</head>
+<body>
+    <header class="cabecalho">
+        <div class="container">
+            <h1>Canal Seguro</h1>
+            <nav>
+                <a href="{% url 'inicio' %}">Início</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="principal">
+        <div class="container">
+            <h2>Registrar denúncia</h2>
+
+            <p>Preencha as informações abaixo para registrar uma denúncia.</p>
+
+            <form method="POST">
+                {% csrf_token %}
+                {% if erros %}
+                    <div class="erros">
+                        {% for erro in erros %}
+                            <p>{{ erro }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <label for="empresa">Empresa relacionada</label>
+                <input type="text" id="empresa" name="empresa" required>
+
+                <label for="categoria">Categoria da denúncia</label>
+                <select id="categoria" name="categoria" required>
+                    <option value="">Selecione uma categoria</option>
+                    <option value="vazamento">Vazamento de dados</option>
+                    <option value="armazenamento">Armazenamento inadequado</option>
+                    <option value="compartilhamento">Compartilhamento não autorizado</option>
+                    <option value="falha">Falhas de segurança</option>
+                    <option value="suspeita">Atividade suspeita</option>
+                    <option value="outro">Outro</option>
+                </select>
+
+                <label for="descricao">Descrição da denúncia</label>
+                <textarea id="descricao" name="descricao" rows="7" required></textarea>
+
+                <fieldset>
+                    <legend>Como deseja realizar a denúncia?</legend>
+
+                    <label>
+                        <input type="radio" name="anonima" value="sim" checked>
+                        Anônima
+                    </label>
+
+                    <label>
+                        <input type="radio" name="anonima" value="nao">
+                        Identificada
+                    </label>
+                </fieldset>
+
+                <div id="identificacao">
+                    <label for="nome">Nome</label>
+                    <input type="text" id="nome" name="nome">
+
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" name="email">
+                </div>
+
+                <button type="submit" class="botao botao-principal">
+                    Enviar denúncia
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <script>
+        const opcoes = document.querySelectorAll('input[name="anonima"]');
+        const identificacao = document.getElementById('identificacao');
+        const nome = document.getElementById('nome');
+        const email = document.getElementById('email');
+
+        function atualizarIdentificacao() {
+            const identificada = document.querySelector('input[name="anonima"]:checked').value === 'nao';
+
+            identificacao.style.display = identificada ? 'block' : 'none';
+            nome.required = identificada;
+            email.required = identificada;
+        }
+
+        opcoes.forEach(opcao => {
+            opcao.addEventListener('change', atualizarIdentificacao);
+        });
+
+        atualizarIdentificacao();
+    </script>
+</body>
+</html>

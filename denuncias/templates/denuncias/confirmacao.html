@@ -1,0 +1,29 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Denúncia registrada - Canal Seguro</title>
+    <link rel="stylesheet" href="{% static 'denuncias/style.css' %}">
+</head>
+<body>
+    <header class="cabecalho">
+        <div class="container">
+            <h1>Canal Seguro</h1>
+            <nav>
+                <a href="{% url 'inicio' %}">Início</a>
+            </nav>
+        </div>
+    </header>
+    <main class="principal">
+        <div class="container">
+            <h2>Denúncia registrada com sucesso!</h2>
+            <p>Sua denúncia foi recebida pelo Canal Seguro.</p>
+            <p>Obrigado por contribuir para um ambiente mais seguro.</p>
+            <a href="{% url 'inicio' %}" class="botao botao-secundario">Voltar ao início</a>
+        </div>
+    </main>
+</body>
+</html>
